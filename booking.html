@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Session</title>
+
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+      color: white;
+      overflow: hidden;
+    }
+
+    /* Animated Background Glow */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: #ff4d00;
+      border-radius: 50%;
+      filter: blur(150px);
+      animation: moveGlow 6s infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes moveGlow {
+      from {
+        transform: translate(-200px, -100px);
+      }
+      to {
+        transform: translate(200px, 100px);
+      }
+    }
+
+    .booking-form {
+      position: relative;
+      z-index: 1;
+      background: rgba(20, 20, 20, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      width: 400px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .booking-form h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #ff4d00;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #222;
+      color: white;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 10px #ff4d00;
+      transform: scale(1.02);
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d00;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff7300;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff4d00;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .booking-form {
+        width: 90%;
+        padding: 30px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<section class="booking-form">
+  <h2>Book Your Session</h2>
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="number" placeholder="Age" required>
+    <input type="number" placeholder="Height (cm)" required>
+    <input type="number" placeholder="Weight (kg)" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <input type="email" placeholder="Email" required>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+</body>
+</html>
